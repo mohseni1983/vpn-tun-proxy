@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPN TUN Proxy - Management Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <div class="login-container">
+                <h1>VPN TUN Proxy</h1>
+                <h2>Management Dashboard</h2>
+                <form id="login-form">
+                    <input type="text" id="username" placeholder="Username" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                    <div id="login-error" class="error"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page">
+            <nav class="navbar">
+                <div class="nav-brand">VPN TUN Proxy</div>
+                <div class="nav-menu">
+                    <a href="#" data-page="dashboard" class="nav-link active">Dashboard</a>
+                    <a href="#" data-page="users" class="nav-link">Users</a>
+                    <a href="#" data-page="sessions" class="nav-link">Sessions</a>
+                    <a href="#" data-page="logs" class="nav-link">Logs</a>
+                    <a href="#" id="logout-btn" class="nav-link">Logout</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <!-- Dashboard Content -->
+                <div id="dashboard-content" class="content active">
+                    <h2>Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Active Sessions</h3>
+                            <div class="stat-value" id="active-sessions">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Users</h3>
+                            <div class="stat-value" id="total-users">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Active Users</h3>
+                            <div class="stat-value" id="active-users">-</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Today's Traffic</h3>
+                            <div class="stat-value" id="today-traffic">-</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="traffic-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Users Content -->
+                <div id="users-content" class="content">
+                    <div class="content-header">
+                        <h2>Users</h2>
+                        <button id="add-user-btn" class="btn btn-primary">Add User</button>
+                    </div>
+                    <table id="users-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Traffic Used</th>
+                                <th>Traffic Limit</th>
+                                <th>Expires</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- Sessions Content -->
+                <div id="sessions-content" class="content">
+                    <h2>Active Sessions</h2>
+                    <table id="sessions-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>IP Address</th>
+                                <th>Client Address</th>
+                                <th>Connected At</th>
+                                <th>Bytes Sent</th>
+                                <th>Bytes Received</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- Logs Content -->
+                <div id="logs-content" class="content">
+                    <h2>Traffic Logs</h2>
+                    <div class="filter-bar">
+                        <input type="text" id="log-filter" placeholder="Filter by IP or domain...">
+                        <button id="refresh-logs-btn" class="btn">Refresh</button>
+                    </div>
+                    <table id="logs-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>User</th>
+                                <th>Protocol</th>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Bytes</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="add-user-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add User</h2>
+            <form id="add-user-form">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="number" name="traffic_limit" placeholder="Traffic Limit (GB)" min="0">
+                <input type="date" name="expires_at" placeholder="Expires At">
+                <button type="submit" class="btn btn-primary">Create User</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+

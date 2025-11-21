@@ -1,0 +1,116 @@
+# VPN TUN Proxy Configuration
+
+# Server configuration
+server:
+  listen_addr: ":443"
+  tls_cert: "/etc/vpn-tun-proxy/certs/server.crt"
+  tls_key: "/etc/vpn-tun-proxy/certs/server.key"
+
+# Hysteria2 configuration
+hysteria:
+  # Obfuscation method
+  obfs: "salamander"
+  
+  # Bandwidth limits
+  bandwidth:
+    up: "100 mbps"
+    down: "100 mbps"
+  
+  # QUIC configuration
+  quic:
+    init_stream_receive_window: 8388608
+    max_stream_receive_window: 8388608
+    init_conn_receive_window: 20971520
+    max_conn_receive_window: 20971520
+    max_idle_timeout: 30s
+    max_incoming_streams: 1024
+    disable_path_mtu_discovery: false
+
+# TUN interface configuration
+tun:
+  # Interface name
+  name: "tun0"
+  
+  # IP address and subnet
+  address: "10.0.0.1/24"
+  
+  # MTU
+  mtu: 1500
+  
+  # DNS servers to provide to clients
+  dns:
+    - "8.8.8.8"
+    - "1.1.1.1"
+  
+  # Additional routes (optional)
+  routes:
+    # - "0.0.0.0/0"  # Route all traffic
+
+# Upstream proxy configuration
+proxy:
+  # Type: socks5 (http support coming soon)
+  type: "socks5"
+  
+  # Proxy server address
+  address: "your-proxy-server:1080"
+  
+  # Authentication (optional)
+  username: ""
+  password: ""
+  
+  # Connection timeout (seconds)
+  timeout: 30
+
+# Database configuration
+database:
+  # Type: sqlite or postgres
+  type: "sqlite"
+  
+  # SQLite path
+  path: "/data/vpn.db"
+  
+  # PostgreSQL DSN (if using postgres)
+  # dsn: "postgres://vpn:password@postgres:5432/vpn?sslmode=disable"
+  
+  # Connection pool
+  max_conns: 10
+  
+  # Enable SQL logging (for debugging)
+  log_mode: false
+
+# Web UI configuration
+web:
+  # Listen address
+  listen: ":8080"
+  
+  # Admin credentials
+  admin_username: "admin"
+  admin_password: "changeme"  # CHANGE THIS!
+  
+  # JWT secret for authentication
+  jwt_secret: "your-secret-key-change-this"  # CHANGE THIS!
+  
+  # Enable CORS
+  enable_cors: true
+  
+  # Static files directory
+  static_dir: "/var/www"
+
+# Logging configuration
+logging:
+  # Log level: debug, info, warn, error
+  level: "info"
+  
+  # Main log file
+  file: "/var/log/vpn-tun-proxy.log"
+  
+  # Log rotation
+  max_size: 100      # MB
+  max_backups: 3     # Number of old log files to keep
+  max_age: 28        # Days
+  compress: true     # Compress old log files
+  
+  # Traffic logging
+  traffic_log: true
+  traffic_file: "/var/log/vpn-tun-proxy-traffic.log"
+

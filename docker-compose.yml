@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  vpn-tun-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vpn-tun-proxy
+    restart: unless-stopped
+    
+    # Required capabilities for TUN device
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    
+    # TUN device access
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    
+    # Ports
+    ports:
+      - "443:443/udp"   # Hysteria2 server
+      - "8080:8080/tcp" # Web UI
+    
+    # Volumes
+    volumes:
+      - ./configs:/etc/vpn-tun-proxy:ro
+      - ./data:/data
+      - ./logs:/var/log
+      - ./web:/var/www:ro
+    
+    # Environment variables (override config file)
+    environment:
+      - VPN_LOG_LEVEL=info
+      - VPN_WEB_ADMIN_USER=admin
+      - VPN_WEB_ADMIN_PASS=changeme
+      - VPN_WEB_JWT_SECRET=your-secret-key-change-this
+      - VPN_PROXY_ADDRESS=your-socks5-proxy:1080
+      # Uncomment if your proxy requires authentication
+      # - VPN_PROXY_USERNAME=proxyuser
+      # - VPN_PROXY_PASSWORD=proxypass
+    
+    # Network mode
+    # Use host network if you want direct access (removes port mapping)
+    # network_mode: host
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# Optional: PostgreSQL database (uncomment to use instead of SQLite)
+#  postgres:
+#    image: postgres:15-alpine
+#    container_name: vpn-tun-proxy-db
+#    restart: unless-stopped
+#    environment:
+#      - POSTGRES_DB=vpn
+#      - POSTGRES_USER=vpn
+#      - POSTGRES_PASSWORD=changeme
+#    volumes:
+#      - postgres-data:/var/lib/postgresql/data
+#    ports:
+#      - "5432:5432"
+
+#volumes:
+#  postgres-data:
+
